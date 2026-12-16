@@ -1,7 +1,17 @@
-﻿namespace Catalog.API.Products.DeleteProduct
+﻿using FluentValidation;
+
+namespace Catalog.API.Products.DeleteProduct
 {
     public record DeleteProductCommand(Guid Id) : ICommand<DeleteProductResult>;
     public record DeleteProductResult(bool IsSuccess);
+
+    public class DeleteProductValidator : AbstractValidator<DeleteProductCommand>
+    {
+        public DeleteProductValidator()
+        {
+            RuleFor(x => x.Id).NotEmpty().WithMessage("Product Id is required.");
+        }
+    }
     public class DeleteProductCommandHandler
         (IDocumentSession session, ILogger<DeleteProductCommandHandler> logger) 
         : ICommandHandler<DeleteProductCommand, DeleteProductResult>
