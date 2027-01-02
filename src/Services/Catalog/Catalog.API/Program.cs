@@ -1,9 +1,9 @@
 using FluentValidation;
 using BuildingBlocks.Behaviors;
-using BuildingBlocks.Behaviors.Exceptions.Handler;
 using Catalog.API.Data;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using HealthChecks.UI.Client;
+using BuildingBlocks.Exceptions.Handler;
 
 var builder = WebApplication.CreateBuilder(args);
 

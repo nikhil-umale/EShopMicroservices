@@ -10,6 +10,17 @@ services:
       - "5432:5432"
     volumes:
       - postgres_catalog:/var/lib/postgresql
+  basketdb:
+    container_name: basketdb
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=BasketDB
+    restart: always
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_basket:/var/lib/postgresql
   catalog.api: 
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
